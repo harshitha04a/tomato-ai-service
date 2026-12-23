@@ -1,0 +1,89 @@
+services:
+  - type: web
+    name: tomato-ai-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_POOL_SIZE
+        value: "3"
+      - key: DATABASE_MAX_OVERFLOW
+        value: "2"
+      - key: REDIS_URL
+        sync: false
+      - key: REDIS_MAX_CONNECTIONS
+        value: "20"
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: OLLAMA_ENABLED
+        value: "false"
+      - key: EXTERNAL_PROVIDER_ENABLED
+        value: "true"
+      - key: EXTERNAL_PROVIDER_NAME
+        value: groq
+      - key: EXTERNAL_PROVIDER_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: EXTERNAL_PROVIDER_API_KEY
+        sync: false
+      - key: EXTERNAL_PROVIDER_DEFAULT_MODEL
+        value: openai/gpt-oss-20b
+      - key: EXTERNAL_PROVIDER_INPUT_COST_PER_1K_TOKENS_INR
+        value: "0.015776"
+      - key: EXTERNAL_PROVIDER_OUTPUT_COST_PER_1K_TOKENS_INR
+        value: "0.033408"
+      - key: GEMINI_ENABLED
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: GEMINI_DEFAULT_MODEL
+        value: gemini-helium
+      - key: GEMINI_INPUT_COST_PER_1K_TOKENS_INR
+        value: "0"
+      - key: GEMINI_OUTPUT_COST_PER_1K_TOKENS_INR
+        value: "0"
+      - key: DEFAULT_ROUTING_STRATEGY
+        value: best-quality
+      - key: EVAL_HOOKS_ENABLED
+        value: "true"
+      - key: DEMO_WORKSPACE_ENABLED
+        value: "true"
+      - key: DEMO_WORKSPACE_TTL_HOURS
+        value: "24"
+      - key: DEMO_WORKSPACE_IP_HOURLY_LIMIT
+        value: "3"
+      - key: DEMO_WORKSPACE_RPM
+        value: "10"
+      - key: DEMO_WORKSPACE_BUDGET_INR
+        value: "25"
+      - key: DEMO_WORKSPACE_TOKEN_BUDGET
+        value: "10000"
+      - key: TRACE_WORKER_ENABLED
+        value: "true"
+      - key: EVALUATION_WORKER_ENABLED
+        value: "true"
+      - key: TRACING_ENABLED
+        value: "true"
+      - key: SEMANTIC_CACHE_ENABLED
+        value: "true"
+      - key: PII_REDACTION_ENABLED
+        value: "true"
+      - key: GATEWAY_INTERNAL_BASE_URL
+        value: http://127.0.0.1:10000
+      - key: LOG_LEVEL
+        value: INFO

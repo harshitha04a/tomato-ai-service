@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+*.tsbuildinfo
+
+# Local implementation snapshots; keep them out of source control.
+/backend_backup_20261222_162139/
+/backend_backup_before_overlay/
+/merge_backup_20261222_162303/
+
+# OS
+.DS_Store
+Thumbs.db
